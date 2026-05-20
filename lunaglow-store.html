@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LunaGlow™ — The Levitating Moon Lamp</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --void:#07070a;
+  --deep:#0d0d12;
+  --surface:#13131a;
+  --panel:#1a1a24;
+  --border:rgba(255,255,255,.07);
+  --accent:#c8a8f0;
+  --accent2:#7eb8f7;
+  --gold:#e8c86a;
+  --muted:rgba(255,255,255,.38);
+  --text:#f0eef8;
+  --soft:rgba(200,168,240,.1);
+}
+body{
+  background:var(--void);
+  color:var(--text);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* STARS BG */
+body::before{
+  content:'';
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200,168,240,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 70%, rgba(126,184,247,.06) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 60% at 10% 90%, rgba(200,168,240,.05) 0%, transparent 50%);
+}
+/* Starfield dots via repeating pattern */
+body::after{
+  content:'';
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,.25), transparent),
+    radial-gradient(1px 1px at 30% 45%, rgba(255,255,255,.18), transparent),
+    radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,.22), transparent),
+    radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.15), transparent),
+    radial-gradient(1px 1px at 85% 20%, rgba(255,255,255,.20), transparent),
+    radial-gradient(1px 1px at 20% 70%, rgba(255,255,255,.18), transparent),
+    radial-gradient(1px 1px at 45% 80%, rgba(255,255,255,.12), transparent),
+    radial-gradient(1px 1px at 90% 85%, rgba(255,255,255,.20), transparent),
+    radial-gradient(1.5px 1.5px at 60% 50%, rgba(200,168,240,.4), transparent),
+    radial-gradient(1.5px 1.5px at 25% 30%, rgba(200,168,240,.3), transparent);
+}
+
+/* ALL CONTENT above bg */
+nav,main,.ann-bar,.ticker-wrap,section,footer,.sticky{position:relative;z-index:1}
+
+/* ── ANN BAR ── */
+.ann-bar{
+  background:linear-gradient(90deg, rgba(200,168,240,.15), rgba(126,184,247,.15), rgba(200,168,240,.15));
+  border-bottom:1px solid rgba(200,168,240,.2);
+  text-align:center;
+  padding:.6rem 1rem;
+  font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);
+}
+.ann-bar strong{color:#fff}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,7,10,.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:1.1rem 3rem;
+}
+@media(max-width:700px){nav{padding:.9rem 1.2rem}}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:600;
+  letter-spacing:.12em;
+  background:linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.logo sup{font-size:.55rem;vertical-align:super;-webkit-text-fill-color:var(--muted)}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+@media(max-width:800px){.nav-links{display:none}}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  transition:color .25s;
+}
+.nav-links a:hover{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.cart-btn{
+  background:transparent;
+  border:1px solid rgba(200,168,240,.35);
+  color:var(--accent);
+  padding:.55rem 1.2rem;
+  font-family:'Jost',sans-serif;
+  font-size:.78rem;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;
+  display:flex;align-items:center;gap:.4rem;
+}
+.cart-btn:hover{background:var(--soft);border-color:var(--accent)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  max-width:1400px;margin:0 auto;
+  padding:5rem 3rem 3rem;
+  gap:4rem;
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:4rem 1.5rem 2rem;gap:2.5rem}
+}
+
+/* HERO IMAGE STACK */
+.hero-visual{position:relative}
+.hero-main-img{
+  width:100%;
+  aspect-ratio:.85;
+  object-fit:cover;
+  display:block;
+  position:relative;
+  z-index:2;
+  /* Soft vignette overlay */
+  mask-image:radial-gradient(ellipse 90% 90% at 50% 50%, black 60%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 90% at 50% 50%, black 60%, transparent 100%);
+}
+.hero-glow{
+  position:absolute;
+  top:10%;left:10%;right:10%;bottom:10%;
+  background:radial-gradient(ellipse at 50% 50%, rgba(200,168,240,.3) 0%, transparent 70%);
+  z-index:1;
+  filter:blur(30px);
+  animation:pulse-glow 4s ease-in-out infinite;
+}
+@keyframes pulse-glow{
+  0%,100%{opacity:.5;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.05)}
+}
+.hero-badge{
+  position:absolute;
+  top:1.5rem;right:1.5rem;
+  z-index:5;
+  background:rgba(200,168,240,.15);
+  border:1px solid rgba(200,168,240,.3);
+  backdrop-filter:blur(12px);
+  padding:.7rem 1.1rem;
+  text-align:center;
+}
+.hb-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:600;
+  color:var(--accent);line-height:1;
+}
+.hb-label{
+  font-size:.62rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--muted);
+}
+.thumb-col{
+  position:absolute;left:-80px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:.6rem;
+  z-index:5;
+}
+@media(max-width:1100px){.thumb-col{display:none}}
+.thumb{
+  width:64px;height:64px;
+  object-fit:cover;
+  cursor:pointer;
+  border:2px solid transparent;
+  opacity:.6;
+  transition:opacity .25s,border-color .25s;
+}
+.thumb:hover,.thumb.active{opacity:1;border-color:var(--accent)}
+
+/* HERO TEXT */
+.hero-text{}
+.ht-eyebrow{
+  display:flex;align-items:center;gap:.8rem;
+  font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.5rem;
+}
+.ht-eyebrow::after{content:'';flex:1;max-width:3rem;height:1px;background:var(--accent);opacity:.5}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.6rem,5vw,4.2rem);
+  font-weight:400;line-height:1.08;
+  letter-spacing:-.01em;
+  margin-bottom:1.2rem;
+}
+h1 em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.ht-sub{
+  color:var(--muted);font-size:.95rem;
+  line-height:1.75;max-width:440px;
+  margin-bottom:1.8rem;
+}
+
+/* STAR RATING */
+.rating-row{
+  display:flex;align-items:center;gap:.8rem;
+  margin-bottom:1.8rem;
+}
+.stars{color:#e8c86a;font-size:1rem;letter-spacing:.05em}
+.rating-text{font-size:.82rem;color:var(--muted)}
+.rating-text strong{color:var(--text)}
+
+/* PRICE */
+.price-block{
+  display:flex;align-items:baseline;gap:1rem;
+  margin-bottom:.6rem;
+}
+.price-main{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:500;letter-spacing:-.02em;
+}
+.price-was{
+  font-size:1.1rem;color:var(--muted);
+  text-decoration:line-through;
+}
+.price-tag{
+  font-size:.72rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;
+  background:rgba(232,200,106,.15);
+  border:1px solid rgba(232,200,106,.3);
+  color:var(--gold);padding:.3rem .8rem;
+}
+.price-note{
+  font-size:.78rem;color:var(--muted);
+  margin-bottom:1.8rem;
+}
+
+/* VARIANTS */
+.var-group{margin-bottom:1.4rem}
+.var-label{
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;margin-bottom:.6rem;
+}
+.color-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.color-swatch{
+  width:32px;height:32px;border-radius:50%;
+  cursor:pointer;border:2px solid transparent;
+  transition:border-color .2s,transform .2s;
+  position:relative;
+}
+.color-swatch.active,.color-swatch:hover{
+  border-color:var(--accent);transform:scale(1.15);
+}
+.color-swatch::after{
+  content:attr(data-name);
+  position:absolute;bottom:-1.4rem;left:50%;transform:translateX(-50%);
+  font-size:.6rem;color:var(--muted);white-space:nowrap;opacity:0;
+  transition:opacity .2s;
+}
+.color-swatch:hover::after{opacity:1}
+
+.size-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.sz-btn{
+  padding:.5rem 1.1rem;
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--muted);font-size:.82rem;
+  font-family:'Jost',sans-serif;
+  cursor:pointer;transition:all .2s;
+  letter-spacing:.05em;
+}
+.sz-btn.active,.sz-btn:hover{
+  border-color:var(--accent);
+  background:rgba(200,168,240,.08);
+  color:var(--accent);
+}
+
+/* QTY */
+.qty-wrap{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.8rem}
+.qty-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.qty-ctrl{
+  display:flex;align-items:center;
+  border:1px solid var(--border);
+}
+.qty-ctrl button{
+  width:38px;height:38px;background:none;border:none;
+  color:var(--text);font-size:1.1rem;cursor:pointer;
+  transition:background .2s;
+}
+.qty-ctrl button:hover{background:var(--soft)}
+.qty-ctrl span{
+  width:42px;text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;
+}
+
+/* CTA BUTTONS */
+.cta-stack{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.5rem}
+.btn-primary{
+  padding:1.1rem 2rem;
+  background:linear-gradient(135deg,var(--accent),#a070e0);
+  border:none;color:#fff;
+  font-family:'Jost',sans-serif;font-weight:600;
+  font-size:.88rem;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;transition:opacity .2s,transform .15s;
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+}
+.btn-primary:hover{opacity:.88;transform:translateY(-2px)}
+.btn-ghost{
+  padding:1.1rem 2rem;
+  background:transparent;
+  border:1px solid rgba(200,168,240,.35);
+  color:var(--accent);
+  font-family:'Jost',sans-serif;font-weight:500;
+  font-size:.88rem;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+}
+.btn-ghost:hover{background:var(--soft);border-color:var(--accent)}
+
+/* TRUST ROW */
+.trust-row{
+  display:flex;gap:1.5rem;flex-wrap:wrap;
+  padding:1.2rem 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:1.5rem;
+}
+.trust-item{
+  display:flex;align-items:center;gap:.4rem;
+  font-size:.75rem;color:var(--muted);letter-spacing:.04em;
+}
+.trust-item span{font-size:.95rem}
+
+/* URGENCY */
+.urgency{
+  background:rgba(232,200,106,.06);
+  border:1px solid rgba(232,200,106,.18);
+  padding:.8rem 1.1rem;
+  font-size:.8rem;
+  display:flex;align-items:center;gap:.6rem;
+  color:var(--gold);
+}
+
+/* ── TICKER ── */
+.ticker-wrap{
+  overflow:hidden;border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:.6rem 0;
+  background:rgba(200,168,240,.04);
+}
+.ticker-inner{
+  display:inline-flex;white-space:nowrap;
+  animation:tick 22s linear infinite;
+}
+.ticker-inner:hover{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-item{
+  margin-right:3.5rem;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);
+}
+.tick-item b{color:var(--accent)}
+
+/* ── SECTION BASE ── */
+.sec{padding:6rem 3rem;max-width:1400px;margin:0 auto}
+@media(max-width:700px){.sec{padding:4rem 1.5rem}}
+.sec-label{
+  font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.8rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.sec-label::before{content:'';width:1.5rem;height:1px;background:var(--accent);opacity:.6}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.9rem,3.5vw,3.2rem);
+  font-weight:400;line-height:1.1;
+  letter-spacing:-.01em;
+  margin-bottom:.5rem;
+}
+.sec-title em{
+  font-style:italic;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+/* ── LIFESTYLE BANNER ── */
+.lifestyle-strip{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  height:420px;
+  overflow:hidden;
+}
+@media(max-width:700px){.lifestyle-strip{grid-template-columns:1fr;height:auto}}
+.ls-img{
+  position:relative;overflow:hidden;
+}
+.ls-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s ease;
+  filter:brightness(.75) saturate(1.1);
+}
+.ls-img:hover img{transform:scale(1.05)}
+.ls-caption{
+  position:absolute;bottom:1.2rem;left:1.2rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;
+  color:rgba(255,255,255,.75);
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
+}
+
+/* ── FEATURES ── */
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:1px;
+  background:var(--border);
+  margin-top:3rem;
+}
+.feat-card{
+  background:var(--deep);
+  padding:2.5rem;
+  transition:background .3s;
+  position:relative;overflow:hidden;
+}
+.feat-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s;
+}
+.feat-card:hover{background:var(--surface)}
+.feat-card:hover::before{transform:scaleX(1)}
+.feat-icon{
+  width:48px;height:48px;
+  background:var(--soft);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  margin-bottom:1.5rem;
+}
+.feat-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:500;
+  margin-bottom:.5rem;
+}
+.feat-desc{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* ── IMMERSIVE SECTION ── */
+.immersive{
+  position:relative;
+  height:600px;
+  overflow:hidden;
+  display:flex;align-items:center;
+}
+@media(max-width:700px){.immersive{height:400px}}
+.immersive-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(.4) saturate(1.2);
+}
+.immersive-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg, rgba(7,7,10,.9) 0%, rgba(7,7,10,.3) 60%, transparent 100%);
+}
+.immersive-content{
+  position:relative;z-index:2;
+  padding:0 4rem;
+  max-width:600px;
+}
+@media(max-width:700px){.immersive-content{padding:0 1.5rem}}
+.imm-label{
+  font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;
+}
+.imm-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:300;line-height:1.15;
+  margin-bottom:1.2rem;
+}
+.imm-body{
+  color:rgba(255,255,255,.6);
+  font-size:.95rem;line-height:1.75;
+  margin-bottom:2rem;
+  max-width:440px;
+}
+.imm-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.9rem 1.8rem;
+  background:rgba(200,168,240,.15);
+  border:1px solid rgba(200,168,240,.35);
+  color:var(--accent);
+  font-family:'Jost',sans-serif;font-size:.82rem;
+  font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;text-decoration:none;
+}
+.imm-btn:hover{background:rgba(200,168,240,.25);border-color:var(--accent)}
+
+/* ── REVIEWS ── */
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.5rem;
+  margin-top:3rem;
+}
+.review-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:2rem;
+  position:relative;
+}
+.review-card::after{
+  content:'"';
+  position:absolute;top:1rem;right:1.5rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;color:var(--accent);opacity:.1;
+  line-height:1;
+}
+.rev-stars{color:var(--gold);font-size:.9rem;margin-bottom:.8rem}
+.rev-text{
+  font-size:.9rem;color:rgba(255,255,255,.7);
+  line-height:1.7;margin-bottom:1.2rem;
+  font-style:italic;
+}
+.rev-author{display:flex;align-items:center;gap:.8rem}
+.rev-ava{
+  width:38px;height:38px;border-radius:50%;
+  overflow:hidden;border:1px solid var(--border);
+}
+.rev-ava img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+.rev-name{font-size:.85rem;font-weight:500}
+.rev-meta{font-size:.72rem;color:var(--muted)}
+.rev-verified{
+  display:inline-flex;align-items:center;gap:.3rem;
+  font-size:.65rem;color:var(--accent2);
+  background:rgba(126,184,247,.1);
+  border:1px solid rgba(126,184,247,.2);
+  padding:.15rem .5rem;margin-left:.5rem;
+}
+
+/* ── SOCIAL PROOF NUMBERS ── */
+.numbers-strip{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);
+  background:var(--surface);
+  margin-top:4rem;
+}
+@media(max-width:700px){.numbers-strip{grid-template-columns:1fr 1fr}}
+.num-item{
+  padding:2.5rem;text-align:center;
+  border-right:1px solid var(--border);
+}
+.num-item:last-child{border-right:none}
+.num-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:500;
+  color:var(--accent);line-height:1;
+  margin-bottom:.4rem;
+}
+.num-label{
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ── HOW IT WORKS ── */
+.how-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+  margin-top:3rem;
+}
+@media(max-width:900px){.how-grid{grid-template-columns:1fr;gap:2.5rem}}
+.how-img{
+  width:100%;aspect-ratio:.9;
+  object-fit:cover;
+  /* subtle frame */
+  outline:1px solid var(--border);
+  outline-offset:8px;
+}
+.steps-list{display:flex;flex-direction:column;gap:0}
+.step-row{
+  display:flex;gap:1.5rem;
+  padding:1.8rem 0;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.step-row:last-child{border-bottom:none}
+.step-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;
+  color:var(--border);
+  line-height:1;flex-shrink:0;width:3rem;
+  transition:color .3s;
+}
+.step-row:hover .step-num{color:var(--accent)}
+.step-content{}
+.step-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:500;
+  margin-bottom:.4rem;
+}
+.step-desc{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* ── GIFT SECTION ── */
+.gift-sec{
+  display:grid;grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+@media(max-width:800px){.gift-sec{grid-template-columns:1fr}}
+.gift-img{position:relative;min-height:500px}
+.gift-img img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.6) saturate(1.2);
+}
+.gift-content{
+  background:var(--surface);
+  padding:4rem;
+  display:flex;flex-direction:column;
+  justify-content:center;
+}
+@media(max-width:700px){.gift-content{padding:2.5rem 1.5rem}}
+.gift-list{
+  list-style:none;
+  display:flex;flex-direction:column;
+  gap:.9rem;margin:1.5rem 0 2rem;
+}
+.gift-list li{
+  display:flex;align-items:flex-start;gap:.7rem;
+  font-size:.88rem;color:rgba(255,255,255,.65);
+  line-height:1.5;
+}
+.gift-list li::before{
+  content:'✦';color:var(--accent);
+  flex-shrink:0;font-size:.7rem;margin-top:.2rem;
+}
+
+/* ── FAQ ── */
+.faq-grid{
+  max-width:780px;margin:3rem auto 0;
+}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{
+  padding:1.4rem 0;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;gap:1rem;
+}
+.faq-q-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:400;
+}
+.faq-icon{
+  width:28px;height:28px;flex-shrink:0;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--accent);
+  transition:transform .3s,background .3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--soft)}
+.faq-a{
+  font-size:.88rem;color:var(--muted);
+  line-height:1.75;max-height:0;overflow:hidden;
+  transition:max-height .45s ease,padding .45s;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.4rem}
+
+/* ── STICKY BUY BAR ── */
+.sticky{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(13,13,18,.95);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(200,168,240,.2);
+  padding:1rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  transform:translateY(100%);
+  transition:transform .45s cubic-bezier(.16,1,.3,1);
+  flex-wrap:wrap;
+}
+@media(max-width:700px){.sticky{padding:.8rem 1.2rem}}
+.sticky.show{transform:translateY(0)}
+.sticky-left{display:flex;align-items:center;gap:1.5rem}
+.sticky-thumb{
+  width:48px;height:48px;object-fit:cover;
+  border:1px solid var(--border);
+}
+.sticky-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500}
+.sticky-price{font-size:.82rem;color:var(--muted)}
+.sticky-price strong{color:var(--accent);font-size:1rem}
+.sticky-btn{
+  background:linear-gradient(135deg,var(--accent),#9060d0);
+  border:none;color:#fff;
+  padding:.85rem 2rem;
+  font-family:'Jost',sans-serif;font-weight:600;
+  font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:opacity .2s;
+  white-space:nowrap;
+}
+.sticky-btn:hover{opacity:.85}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  background:var(--deep);
+}
+.footer-inner{
+  max-width:1400px;margin:0 auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;padding:4rem 3rem 3rem;
+}
+@media(max-width:900px){
+  .footer-inner{grid-template-columns:1fr 1fr;gap:2rem;padding:2.5rem 1.5rem}
+}
+@media(max-width:550px){.footer-inner{grid-template-columns:1fr}}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:500;
+  letter-spacing:.1em;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:1rem;display:block;
+}
+.footer-brand p{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:280px;margin-bottom:1.5rem}
+.social-row{display:flex;gap:.8rem}
+.soc-btn{
+  width:36px;height:36px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;cursor:pointer;
+  color:var(--muted);transition:all .2s;text-decoration:none;
+}
+.soc-btn:hover{border-color:var(--accent);color:var(--accent)}
+.footer-col h4{
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:600;margin-bottom:1.2rem;color:var(--text);
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-col ul a{
+  font-size:.84rem;color:var(--muted);
+  text-decoration:none;transition:color .2s;
+}
+.footer-col ul a:hover{color:var(--accent)}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding:1.2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:.5rem;
+}
+@media(max-width:700px){.footer-bottom{padding:1rem 1.5rem;flex-direction:column;text-align:center}}
+.footer-bottom p{font-size:.76rem;color:var(--muted)}
+.payment-icons{display:flex;gap:.5rem;font-size:.85rem}
+
+/* TOAST */
+.toast{
+  position:fixed;top:1.5rem;right:1.5rem;z-index:999;
+  background:var(--surface);
+  border:1px solid rgba(200,168,240,.3);
+  padding:1rem 1.5rem;
+  display:flex;align-items:center;gap:.6rem;
+  font-size:.85rem;font-weight:500;
+  transform:translateX(calc(100% + 2rem));
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+  backdrop-filter:blur(16px);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.toast.show{transform:translateX(0)}
+.toast-icon{font-size:1.2rem}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✨</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<!-- ANN BAR -->
+<div class="ann-bar">
+  🌙 Free worldwide shipping · <strong>50% off today only</strong> · Arrives in premium gift box
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">LunaGlow<sup>™</sup></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#gift">Gift Guide</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="addCart()">🛒 Cart (<span id="cartNum">0</span>)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- VISUAL -->
+  <div class="hero-visual reveal">
+    <div class="hero-glow"></div>
+    <!-- Real moon lamp photo from Unsplash -->
+    <img class="hero-main-img" id="mainImg"
+      src="https://images.unsplash.com/photo-1569852178898-9605dfd85b4a?w=900&auto=format&fit=crop&q=80"
+      alt="LunaGlow Levitating Moon Lamp"
+      onerror="this.src='https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?w=900&auto=format&fit=crop&q=80'"
+    />
+    <div class="hero-badge">
+      <div class="hb-num">4.9★</div>
+      <div class="hb-label">2,800+ Reviews</div>
+    </div>
+    <!-- THUMBS -->
+    <div class="thumb-col">
+      <img class="thumb active"
+        src="https://images.unsplash.com/photo-1569852178898-9605dfd85b4a?w=200&auto=format&fit=crop&q=70"
+        alt="Moon view 1"
+        onclick="swapImg(this,'https://images.unsplash.com/photo-1569852178898-9605dfd85b4a?w=900&auto=format&fit=crop&q=80')"
+      />
+      <img class="thumb"
+        src="https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?w=200&auto=format&fit=crop&q=70"
+        alt="Moon view 2"
+        onclick="swapImg(this,'https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?w=900&auto=format&fit=crop&q=80')"
+      />
+      <img class="thumb"
+        src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=200&auto=format&fit=crop&q=70"
+        alt="Moon view 3"
+        onclick="swapImg(this,'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=900&auto=format&fit=crop&q=80')"
+      />
+      <img class="thumb"
+        src="https://images.unsplash.com/photo-1505506874110-6a7a69069a08?w=200&auto=format&fit=crop&q=70"
+        alt="Moon view 4"
+        onclick="swapImg(this,'https://images.unsplash.com/photo-1505506874110-6a7a69069a08?w=900&auto=format&fit=crop&q=80')"
+      />
+    </div>
+  </div>
+
+  <!-- TEXT -->
+  <div class="hero-text reveal">
+    <div class="ht-eyebrow">New Arrival 2025</div>
+    <h1>The Lamp That <em>Defies</em><br>Gravity</h1>
+    <p class="ht-sub">A photorealistic moon that levitates, glows in 16 colors, and rotates endlessly in midair. The most talked-about home accent of the year.</p>
+
+    <div class="rating-row">
+      <span class="stars">★★★★★</span>
+      <span class="rating-text"><strong>4.9</strong> · 2,847 verified reviews · <strong>#1 Bestseller</strong> in Ambient Lighting</span>
+    </div>
+
+    <div class="price-block">
+      <div class="price-main">$49.99</div>
+      <div class="price-was">$99.99</div>
+      <div class="price-tag">50% OFF</div>
+    </div>
+    <div class="price-note">Or 4 interest-free payments of $12.50 with <strong>Afterpay</strong></div>
+
+    <div class="trust-row">
+      <div class="trust-item"><span>🚚</span> Free Shipping</div>
+      <div class="trust-item"><span>🎁</span> Gift Box Included</div>
+      <div class="trust-item"><span>↩️</span> 30-Day Returns</div>
+      <div class="trust-item"><span>🔒</span> Secure Checkout</div>
+    </div>
+
+    <div class="var-group">
+      <div class="var-label">Glow Color</div>
+      <div class="color-row">
+        <div class="color-swatch active" style="background:#f5e6c8" data-name="Warm White" onclick="selectSwatch(this)"></div>
+        <div class="color-swatch" style="background:#a0c4f8" data-name="Moon Blue" onclick="selectSwatch(this)"></div>
+        <div class="color-swatch" style="background:#c8a8f0" data-name="Lavender" onclick="selectSwatch(this)"></div>
+        <div class="color-swatch" style="background:#f0a8c8" data-name="Rose" onclick="selectSwatch(this)"></div>
+        <div class="color-swatch" style="background:conic-gradient(red,orange,yellow,green,blue,purple,red)" data-name="16-Color RGB" onclick="selectSwatch(this)"></div>
+      </div>
+    </div>
+
+    <div class="var-group" style="margin-top:1.2rem">
+      <div class="var-label">Size</div>
+      <div class="size-row">
+        <button class="sz-btn" onclick="selectSize(this)">6 inch</button>
+        <button class="sz-btn active" onclick="selectSize(this)">8 inch</button>
+        <button class="sz-btn" onclick="selectSize(this)">10 inch</button>
+      </div>
+    </div>
+
+    <div class="qty-wrap" style="margin-top:1.4rem">
+      <span class="qty-label">Qty</span>
+      <div class="qty-ctrl">
+        <button onclick="changeQty(-1)">−</button>
+        <span id="qty">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <div class="cta-stack">
+      <button class="btn-primary" onclick="addCart()">🛒 Add to Cart — $49.99</button>
+      <button class="btn-ghost" onclick="buyNow()">⚡ Buy Now · Ships Tomorrow</button>
+    </div>
+
+    <div class="urgency">
+      🔥 <strong>Only 23 left in stock.</strong> 312 people are viewing this right now.
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="tick-item">🌙 <b>2,847 Five-Star Reviews</b></span>
+    <span class="tick-item">✦ Free Gift Box Packaging</span>
+    <span class="tick-item">🌙 <b>16 Color Modes</b></span>
+    <span class="tick-item">✦ 360° Continuous Rotation</span>
+    <span class="tick-item">🌙 <b>As Seen on TikTok</b></span>
+    <span class="tick-item">✦ Levitates Magnetically</span>
+    <span class="tick-item">🌙 <b>Perfect Gift Idea</b></span>
+    <span class="tick-item">✦ 30-Day Returns</span>
+    <span class="tick-item">🌙 <b>2,847 Five-Star Reviews</b></span>
+    <span class="tick-item">✦ Free Gift Box Packaging</span>
+    <span class="tick-item">🌙 <b>16 Color Modes</b></span>
+    <span class="tick-item">✦ 360° Continuous Rotation</span>
+    <span class="tick-item">🌙 <b>As Seen on TikTok</b></span>
+    <span class="tick-item">✦ Levitates Magnetically</span>
+    <span class="tick-item">🌙 <b>Perfect Gift Idea</b></span>
+    <span class="tick-item">✦ 30-Day Returns</span>
+  </div>
+</div>
+
+<!-- LIFESTYLE STRIP -->
+<div class="lifestyle-strip">
+  <div class="ls-img">
+    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&auto=format&fit=crop&q=80" alt="Moon aesthetic"/>
+    <div class="ls-caption">Celestial Glow</div>
+  </div>
+  <div class="ls-img">
+    <img src="https://images.unsplash.com/photo-1505506874110-6a7a69069a08?w=800&auto=format&fit=crop&q=80" alt="Cozy ambience"/>
+    <div class="ls-caption">Cozy Ambience</div>
+  </div>
+  <div class="ls-img">
+    <img src="https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?w=800&auto=format&fit=crop&q=80" alt="Night glow"/>
+    <div class="ls-caption">Night Glow</div>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<div class="sec">
+  <div class="numbers-strip reveal">
+    <div class="num-item"><div class="num-val">2.8K+</div><div class="num-label">5-Star Reviews</div></div>
+    <div class="num-item"><div class="num-val">16</div><div class="num-label">Color Modes</div></div>
+    <div class="num-item"><div class="num-val">360°</div><div class="num-label">Rotation</div></div>
+    <div class="num-item"><div class="num-val">50K+</div><div class="num-label">Happy Customers</div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="sec" id="features">
+  <div class="sec-label">Why LunaGlow™</div>
+  <div class="sec-title">Engineered for <em>Wonder</em></div>
+  <div class="features-grid reveal">
+    <div class="feat-card">
+      <div class="feat-icon">🧲</div>
+      <div class="feat-name">Magnetic Levitation</div>
+      <div class="feat-desc">Advanced electromagnetic base suspends the moon orb in midair with zero physical contact. Stable up to 500g, floats indefinitely.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎨</div>
+      <div class="feat-name">16 Color Modes</div>
+      <div class="feat-desc">Cycle through warm white, moon blue, lavender, rose, and 12 more custom RGB shades via the included remote or touch sensor.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌀</div>
+      <div class="feat-name">360° Silent Rotation</div>
+      <div class="feat-desc">Motor-silent rotation at 2 RPM. The moon spins continuously, casting slowly shifting shadows — mesmerizing and meditative.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌑</div>
+      <div class="feat-name">NASA-Accurate Surface</div>
+      <div class="feat-desc">3D-printed from real NASA lunar topography data. Every crater, ridge, and mare is faithfully reproduced at 1:45,000,000 scale.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎁</div>
+      <div class="feat-name">Premium Gift Box</div>
+      <div class="feat-desc">Ships in a luxurious matte black gift box with magnetic clasp. Ready to give — no wrapping needed. Perfect for any occasion.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-name">USB-C Powered</div>
+      <div class="feat-desc">Universal USB-C power delivery. Works with any modern charger, power bank, or laptop. No proprietary cables, ever.</div>
+    </div>
+  </div>
+</div>
+
+<!-- IMMERSIVE IMAGE SECTION -->
+<div class="immersive">
+  <img class="immersive-img"
+    src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1600&auto=format&fit=crop&q=80"
+    alt="Full moon night sky"
+  />
+  <div class="immersive-overlay"></div>
+  <div class="immersive-content reveal">
+    <div class="imm-label">The Experience</div>
+    <div class="imm-title">Bring the Moon<br>Into Your Space</div>
+    <p class="imm-body">There's something undeniably calming about moonlight. LunaGlow recreates that feeling — any time, any night, in any room. Set it on your desk, bookshelf, or bedside table and let it transform your space.</p>
+    <a href="#" class="imm-btn" onclick="addCart();return false">Order Yours Today →</a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="sec" id="how">
+  <div class="sec-label">The Setup</div>
+  <div class="sec-title">Float Your Moon in <em>60 Seconds</em></div>
+  <div class="how-grid">
+    <img class="how-img reveal"
+      src="https://images.unsplash.com/photo-1569852178898-9605dfd85b4a?w=700&auto=format&fit=crop&q=80"
+      alt="Moon lamp setup"
+      onerror="this.src='https://images.unsplash.com/photo-1505506874110-6a7a69069a08?w=700&auto=format&fit=crop&q=80'"
+    />
+    <div class="steps-list reveal">
+      <div class="step-row">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-title">Plug In the Base</div>
+          <div class="step-desc">Connect the magnetic base to any USB-C power source. The blue indicator light confirms it's powered and ready.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-title">Position the Moon</div>
+          <div class="step-desc">Hold the moon orb 2–3 cm above the base center. The magnets will sense it and gently pull it into the levitation sweet spot.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-title">Release & Watch</div>
+          <div class="step-desc">Let go. The moon floats, glows, and begins its silent rotation. Use the remote to change colors and brightness.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-title">Set Your Mood</div>
+          <div class="step-desc">Choose from 16 colors. Set a timer for 1, 2, or 4 hours. Let LunaGlow fill your room with celestial calm.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="sec" id="reviews" style="background:var(--deep)">
+  <div class="sec-label">Social Proof</div>
+  <div class="sec-title">What Customers <em>Say</em></div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"I bought this for my girlfriend's birthday and she literally screamed when she saw it float. We've had it for 3 months and still stare at it every night. Absolutely magical."</div>
+      <div class="rev-author">
+        <div class="rev-ava">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=70" alt="reviewer"/>
+        </div>
+        <div>
+          <div class="rev-name">James W. <span class="rev-verified">✓ Verified</span></div>
+          <div class="rev-meta">Purchased: 8 inch · Lavender</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"I'm an interior designer and this is my new go-to gift for clients. The packaging alone is worth the price. The lamp is a showstopper in any room — modern, minimal, stunning."</div>
+      <div class="rev-author">
+        <div class="rev-ava">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&auto=format&fit=crop&q=70" alt="reviewer"/>
+        </div>
+        <div>
+          <div class="rev-name">Sofia M. <span class="rev-verified">✓ Verified</span></div>
+          <div class="rev-meta">Purchased: 10 inch · Warm White</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"My TikTok about this got 2.4 million views. Everyone wants to know where I got it. I've sent 11 of them as gifts since buying mine. The quality is way beyond what I expected."</div>
+      <div class="rev-author">
+        <div class="rev-ava">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&auto=format&fit=crop&q=70" alt="reviewer"/>
+        </div>
+        <div>
+          <div class="rev-name">Aisha K. <span class="rev-verified">✓ Verified</span></div>
+          <div class="rev-meta">Purchased: 8 inch · 16-Color RGB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GIFT SECTION -->
+<div id="gift">
+  <div class="gift-sec">
+    <div class="gift-img">
+      <img src="https://images.unsplash.com/photo-1505506874110-6a7a69069a08?w=800&auto=format&fit=crop&q=80" alt="Gift"/>
+    </div>
+    <div class="gift-content reveal">
+      <div class="sec-label">The Perfect Gift</div>
+      <div class="sec-title">Give <em>Something</em><br>Unforgettable</div>
+      <ul class="gift-list">
+        <li>Arrives in a premium matte-black magnetic gift box — no wrapping required</li>
+        <li>Add a personal message at checkout, printed on card stock and placed inside</li>
+        <li>Ships next business day — guaranteed to arrive on time</li>
+        <li>Perfect for birthdays, anniversaries, holidays, housewarmings, or no reason at all</li>
+      </ul>
+      <button class="btn-primary" onclick="addCart()" style="max-width:320px">🎁 Order as a Gift</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="sec" id="faq" style="background:var(--deep)">
+  <div class="sec-label">Questions</div>
+  <div class="sec-title" style="text-align:center;max-width:none">Frequently Asked <em>Questions</em></div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Is it safe to have on overnight?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">Yes. LunaGlow uses low-heat LED technology and has a built-in auto-shutoff timer (1, 2, or 4 hours). It also has no flicker, making it safe for people with light sensitivity.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What happens if the power cuts out?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">The moon will gently descend and rest on the base. It won't fall or break. When power returns, simply re-levitate it by holding it above the base for 2–3 seconds.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">How long does shipping take?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">Orders ship within 24 hours. US delivery typically takes 7–12 business days. Expedited 3–5 day shipping is available at checkout. We ship to 40+ countries worldwide.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What's the return policy?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">We offer 30-day hassle-free returns. If you're not in love with your LunaGlow for any reason, contact us and we'll process a full refund or replacement — no questions asked.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Can I control it without the remote?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">Yes. The base has a touch sensor that lets you cycle through colors and brightness without the remote. You can also use the LunaGlow companion app (iOS & Android) for full smart control.</div>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY BAR -->
+<div class="sticky" id="stickyBar">
+  <div class="sticky-left">
+    <img class="sticky-thumb"
+      src="https://images.unsplash.com/photo-1569852178898-9605dfd85b4a?w=100&auto=format&fit=crop&q=70"
+      alt="LunaGlow"
+      onerror="this.src='https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?w=100&auto=format&fit=crop&q=70'"
+    />
+    <div>
+      <div class="sticky-name">LunaGlow™ Levitating Moon Lamp</div>
+      <div class="sticky-price"><strong>$49.99</strong> <s>$99.99</s> · Free Shipping · Gift Box Included</div>
+    </div>
+  </div>
+  <button class="sticky-btn" onclick="addCart()">⚡ Add to Cart — 50% Off</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">LunaGlow™</span>
+      <p>Creating moments of wonder through beautifully engineered ambient lighting. Trusted by 50,000+ customers worldwide.</p>
+      <div class="social-row">
+        <a class="soc-btn" href="#" title="TikTok">🎵</a>
+        <a class="soc-btn" href="#" title="Instagram">📸</a>
+        <a class="soc-btn" href="#" title="Pinterest">📌</a>
+        <a class="soc-btn" href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Moon Lamp 8"</a></li>
+        <li><a href="#">Moon Lamp 10"</a></li>
+        <li><a href="#">Bundle — 2 Pack</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 LunaGlow™ — All rights reserved.</p>
+    <div class="payment-icons">💳 Visa · MC · Amex · PayPal · Apple Pay · Afterpay</div>
+  </div>
+</footer>
+
+<script>
+// ── CART ──
+let cart = 0, qty = 1;
+function addCart(){
+  cart += qty;
+  document.getElementById('cartNum').textContent = cart;
+  showToast('✨ Added to cart! ' + cart + ' item' + (cart>1?'s':''));
+}
+function buyNow(){ addCart(); showToast('⚡ Redirecting to checkout…') }
+function changeQty(d){ qty = Math.max(1, qty+d); document.getElementById('qty').textContent = qty }
+
+// ── TOAST ──
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ── SWATCHES & SIZES ──
+function selectSwatch(el){
+  el.closest('.color-row').querySelectorAll('.color-swatch').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+}
+function selectSize(el){
+  el.closest('.size-row').querySelectorAll('.sz-btn').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── GALLERY ──
+function swapImg(thumb, src){
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+  const m = document.getElementById('mainImg');
+  m.style.opacity = '0';
+  m.style.transition = 'opacity .25s';
+  setTimeout(()=>{ m.src = src; m.style.opacity='1'; }, 250);
+}
+
+// ── FAQ ──
+function toggleFaq(btn){
+  btn.closest('.faq-item').classList.toggle('open');
+}
+
+// ── STICKY BAR ──
+const stickyBar = document.getElementById('stickyBar');
+window.addEventListener('scroll', ()=>{
+  stickyBar.classList.toggle('show', window.scrollY > 700);
+}, { passive: true });
+
+// ── SCROLL REVEAL ──
+const revEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries)=>{
+  entries.forEach((e, i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'), i * 60);
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+revEls.forEach(el => ro.observe(el));
+</script>
+</body>
+</html>
